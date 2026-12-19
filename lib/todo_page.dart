@@ -41,7 +41,12 @@ class _TodoPageState extends State<TodoPage> {
               child: Column(
                 crossAxisAlignment: .stretch,
                 children: [
-                  Text('Todo list', style: CarbonTypeStyles.heading04),
+                  Text(
+                    'Todo list',
+                    style: CarbonTypeStyles.heading04.copyWith(
+                      color: theme.textPrimary,
+                    ),
+                  ),
                   const SizedBox(height: 24),
                   Row(
                     crossAxisAlignment: .end,
@@ -50,7 +55,7 @@ class _TodoPageState extends State<TodoPage> {
                         child: Focus(
                           onKeyEvent: _onKeyEvent,
                           child: CarbonTextInput(
-                            autofocus: true,
+                            // autofocus: true,
                             size: .lg,
                             controller: _controller,
 
@@ -92,15 +97,17 @@ class _TodoPageState extends State<TodoPage> {
                                 Column(
                                   crossAxisAlignment: .start,
                                   children: [
-                                    CarbonContentSwitcher(
-                                      onChanged: (i) =>
-                                          _select(TodoSelection.values[i]),
-                                      switches: [
-                                        for (var i in TodoSelection.values)
-                                          CarbonSwitch(
-                                            text: i.name.titleCase(),
-                                          ),
-                                      ],
+                                    RepaintBoundary(
+                                      child: CarbonContentSwitcher(
+                                        onChanged: (i) =>
+                                            _select(TodoSelection.values[i]),
+                                        switches: [
+                                          for (var i in TodoSelection.values)
+                                            CarbonSwitch(
+                                              text: i.name.titleCase(),
+                                            ),
+                                        ],
+                                      ),
                                     ),
                                     value.todos.isEmpty
                                         ? SizedBox(
